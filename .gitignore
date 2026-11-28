@@ -13,4 +13,5 @@ scripts/create-repo.mjs
 scripts/push*.mjs
 scripts/precheck.mjs
 scripts/submit*.mjs
+scripts/seed-repo.mjs
 clean/

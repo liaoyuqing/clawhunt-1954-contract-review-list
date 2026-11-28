@@ -26,17 +26,34 @@ npm run build
 npm run preview
 ```
 
-`npm install` 预期输出：`added 260 packages in 1m`（本次实测）。`npm run build` 预期输出：`✓ built in 27.56s`，产物 dist/index.html 0.41 kB、dist/assets/index-*.css 240.73 kB、dist/assets/index-*.js 851.26 kB（gzip 259.45 kB），dist 目录合计 1.1 MB。启动预览服务后访问构建产物：根路径会重定向到 `/doc/contracts`。
+`npm install` 正常结束时最后一行是 `added N packages in …`（本次实测 1 分钟内装完、无 peer 冲突、退出码 0）。`npm run build` 预期输出 `✓ built in 27.56s`、退出码 0；产物为 dist/index.html 0.41 kB、dist/assets/index-*.css 240.73 kB、dist/assets/index-*.js 851.26 kB（gzip 259.45 kB），dist 目录合计 1.1 MB（`du -sh dist`）。启动预览服务后访问构建产物：根路径会重定向到 `/doc/contracts`。
+
+### 截图脚本（仓库内文件，非外部工具）
+
+九张交付截图由仓库自带的两个脚本生成，都在 `scripts/` 目录里，随仓库一起交付，不是需要另行获取的外部程序：
+
+- `scripts/static-server.mjs`：用 Node 内置 http 模块把 dist 目录当静态站点提供，单页应用回退到 index.html，只用内置模块、不额外装包。
+- `scripts/screenshots.mjs`：启动上面的静态服务并把端口绑到本机回环地址的 4190 端口（只在本进程内使用，不对外暴露），用 Playwright 无头浏览器按 1440×1000 视口、2 倍像素密度逐个状态截屏，写入 docs/screenshots/，并把每张图的说明写进 docs/screenshots/index.json；退出前统一关闭浏览器与静态服务。
+
+跑之前需要一次性的浏览器准备（Playwright 的浏览器二进制不在 npm 包里，由官方安装器下载）：
+
+```bash
+npx playwright install chromium
+node scripts/screenshots.mjs
+```
+
+playwright 已列在 devDependencies（1.65.1），`npx playwright install chromium` 只下载 Chromium 本体。脚本会先检查 dist/index.html 是否存在，不存在直接报错提示先跑 `npm run build`，不会静默产出空图。九张图里前七张是验收要的那七张（五个 Tab + 415 + 409），后两张是无分派权限与轮询停止的补充证据；轮询停止那张要等满 5 秒 × 60 轮 = 300 秒，所以整条截图流程约 6 分钟，这也是 `npm run checks` 整体耗时的主要来源。
 
 预览时可用查询参数切换演示状态：`?tab=pending` 直接打开指定 Tab；`?caps=noassign` 以无分派权限的 mock 用户渲染；`?now=2026-11-28T10:00:00+08:00` 固定时钟（截图即用此值）。
 
 ### 复跑验证
 
 ```bash
-npm run typecheck              # tsc --noEmit
-npm test                       # vitest run
-node scripts/screenshots.mjs   # 重出 docs/screenshots 下 9 张截图
-npm run checks                 # 四步串跑，原始输出写 docs/checks/
+npm run typecheck                      # tsc --noEmit
+npm test                               # vitest run
+npx playwright install chromium         # 仅首次：下载截图用的浏览器
+node scripts/screenshots.mjs           # 重出 docs/screenshots 下 9 张截图
+npm run checks                         # 四步串跑，原始输出写 docs/checks/
 ```
 
 ## Contract ② 逐条复现步骤
@@ -73,16 +90,110 @@ npm run checks                 # 四步串跑，原始输出写 docs/checks/
 
 | 提案承诺 | 实际产物 | 证据 |
 | --- | --- | --- |
-| pages/doc/contracts/ListPage.tsx、五个 Tab + 角标 | src/pages/doc/contracts/index.tsx + TABS 常量 + summary 接口 | tests/list.test.tsx、01–05 截图 |
-| components/contracts 下的 TabBar / FilterBar / ContractTable / SlaTag / UploadDialog / AssignDialog | src/components/ 下同名组件（FilterBar.tsx、ContractTable.tsx、SlaTag.tsx、UploadDialog.tsx、AssignDialog.tsx；Tab 与角标由 TDesign Tabs 直接渲染） | 上述组件文件与 08 截图 |
-| services/contracts.ts、hooks/useJobPolling.ts、hooks/useUploadQueue.ts、lib/sla.ts、lib/types.ts、mocks/contracts.ts | src/services/contracts.ts、src/hooks/useJobPolling.ts、src/hooks/useUploadQueue.ts、src/lib/{sla,types,errors,stages,format,clock}.ts、src/mocks/{fixtures,api}.ts | tests/polling.test.tsx、tests/sla.test.ts |
-| tests/list.test.tsx、tests/polling.test.ts、tests/upload.test.tsx | tests/list.test.tsx、tests/polling.test.tsx、tests/upload.test.tsx，另加 tests/permission.test.tsx、tests/sla.test.ts | docs/checks/vitest.log |
-| 七张截图（五 Tab + 415 + 409）存 docs/screenshots 并在 README 内嵌 | 九张（七张必交 + 无权限、轮询停止两张补充），README 逐张内嵌 | docs/screenshots/、README.md |
-| README 写接口契约、轮询停止语义、SLA 阈值、错误码映射、复跑命令 | README.md 五节齐备 | README.md |
-| 上传并发 3、逐个进度、错误可单条重试、关闭弹窗二次确认 | src/hooks/useUploadQueue.ts（UPLOAD_CONCURRENCY = 3）、UploadDialog 的确认弹窗 | tests/upload.test.tsx、README |
+| 列表页 + 五 Tab 角标 | src/pages/doc/contracts/index.tsx + TABS + summary 接口 | tests/list.test.tsx、01–05 截图 |
+| FilterBar / ContractTable / SlaTag / UploadDialog / AssignDialog | src/components/ 下同名组件（Tab 由 TDesign Tabs 直接渲染） | 组件文件与 08 截图 |
+| services/contracts.ts、hooks、lib/sla.ts、lib/types.ts、mocks | src/services、src/hooks、src/lib/{sla,types,errors,stages,format,clock}.ts、src/mocks/{fixtures,api}.ts | tests/polling.test.tsx、tests/sla.test.ts |
+| tests 三组 | 五个测试文件（原三组 + 权限、SLA 两组） | docs/checks/vitest.log |
+| 七张截图存 docs/screenshots 并在 README 内嵌 | 九张（七张必交 + 无权限、轮询停止） | docs/screenshots/、README.md |
+| README 写接口契约、轮询停止语义、SLA 阈值、错误码映射、复跑命令 | 五节齐备 | README.md |
 
-与提案的两处差异：① 提案里的测试文件名与实际落地略有出入（polling 用例是 .tsx 而非 .ts，因为要挂载组件），覆盖内容与提案一致；② 提案写「行内提示」，实际把停止提示做成表格上方的整条提示条并带刷新按钮，原因是多行同时停轮询时逐行提示会重复 5 次同一句话，提示条更贴合「提示手动刷新」这一动作。
+两处差异：① 提案写 polling 用例为 .ts，实际是 .tsx（要挂载组件），覆盖内容一致；② 提案写「行内提示」，实际做成表格上方的整条提示条 + 刷新按钮，因为多行同时停轮询时逐行提示会重复同一句话，提示条更贴合「提示手动刷新」这一动作。
+## 关键实现片段（可直接对照仓库源码）
 
+**筛选栏四件套**（src/components/FilterBar.tsx）：上传时间范围走 DateRangePicker 的 `[from,to]`；处理人下拉三个取值 `all / me / unassigned`（「我的」「未分派」是伪选项，落到接口的 `assignee=me|unassigned`）；仅看有阻断问题是一个 Switch，落到 `has_blocking=true`；关键词是 Input 加 300ms 防抖：
+
+```tsx
+const handleKeyword = (next: string) => {
+  setKeyword(next);
+  window.clearTimeout(timerRef.current);
+  timerRef.current = window.setTimeout(() => {
+    onChange({ q: next, page: 1 });   // 任一筛选变化都回到第 1 页
+  }, 300);
+};
+```
+
+关键词在 mock 侧同时匹配文件名与上传人（src/mocks/api.ts 的 matches()），上传时间范围按 uploaded_at 比较、处理人为 me 时比对当前登录人 id、为 unassigned 时只留 assignee 为空的记录。
+
+
+**轮询上限**（src/hooks/useJobPolling.ts）：单 interval 汇总多行，轮次计数而不是请求数，第 60 轮 `stop()` 里 `clearInterval` 并把 `stopped` 置真：
+
+```ts
+export const POLL_INTERVAL_MS = 5000;
+export const POLL_MAX_ROUNDS = 60;
+export const POLL_STOPPED_TEXT = '仍在处理中，请稍后手动刷新';
+
+const tick = async () => {
+  if (document.hidden) return;                    // 页面不可见：不发请求、不计轮次
+  if (roundsRef.current >= maxRounds) return;
+  const batch = aliveRef.current.slice();
+  const results = await Promise.all(batch.map((id) =>
+    api.job(id, controller.signal).then((s) => ({ id, snapshot: s })).catch(() => null)));
+  aliveRef.current = aliveRef.current.filter((id) => {
+    const entry = results.find((item) => item && item.id === id);
+    return !entry || !isTerminal(entry.snapshot.status);   // 终态移出轮询集合
+  });
+  roundsRef.current += 1;
+  if (aliveRef.current.length === 0 || roundsRef.current >= maxRounds) stop();
+};
+timer = window.setInterval(() => { void tick(); }, intervalMs);
+```
+
+**分派按钮按权限不渲染**（src/components/ContractTable.tsx 的操作列）：`canAssign` 由 `GET /api/me/capabilities` 的 codes 是否含 `doc.contract.assign` 决定，为假时整段 JSX 不进入渲染树（不是 disabled）：
+
+```tsx
+{canAssign && canReview ? (
+  <Button variant="text" size="small" onClick={() => props.onAssign(data)}>分派</Button>
+) : null}
+{canClaim && live.status === 'pending' ? (
+  <Button variant="text" size="small" onClick={() => props.onClaim(data)}>领取</Button>
+) : null}
+{live.status === 'failed' && canRetry ? (      // 重试只在识别失败的行出现
+  <Button variant="text" size="small" onClick={() => props.onRetry(data)}>重试</Button>
+) : null}
+<Button variant="text" size="small" onClick={() => props.onDownload(data)}>下载原件</Button>
+```
+
+重试的行为是 `POST /api/doc/contracts/{id}/retry` 把该行改回 `reviewing / stage=queued / progress=0 / error_code=null` 并补上 job_id，列表随即重新拉取、该行重新进入轮询集合；领取则是把处理人改成当前登录人、状态从待核对转核对中。
+
+**错误码唯一映射**（src/lib/errors.ts）：
+
+```ts
+export const UPLOAD_ERROR_TEXT = {
+  413: '文件超过 50MB，请压缩或拆分后重试',
+  415: '不支持的文件格式，仅支持 PDF、Word、JPG、PNG',
+  409: '同名文件已存在，如需重新识别请先在列表中删除旧记录',
+} as const;
+```
+## 测试代码（节选，全文见仓库 tests/）
+
+**AC2 的假定时器用例**（tests/polling.test.tsx，`advance` 是 `act` 包住的 `vi.advanceTimersByTimeAsync`）：
+
+```tsx
+it('第 60 次在 300000ms 触发，继续推进到第 65 次后请求数仍为 60', async () => {
+  const handle = makeFakeApi();
+  renderContractsPage({ api: handle.api });
+  await flush();
+  await advance(POLL_INTERVAL_MS * POLL_MAX_ROUNDS);   // 5000 * 60
+  expect(handle.jobCalls()).toBe(POLL_MAX_ROUNDS);
+  await advance(POLL_INTERVAL_MS * 5);
+  expect(handle.jobCalls()).toBe(POLL_MAX_ROUNDS);
+});
+```
+
+**AC4 的权限用例**（tests/permission.test.tsx）：
+
+```tsx
+const handle = makeFakeApi({
+  rows: [makeRow({ id: 'ct-noperm', status: 'reviewing' })],
+  capabilities: ['doc.contract.claim', 'doc.contract.retry'],   // 没有 doc.contract.assign
+});
+renderContractsPage({ api: handle.api });
+await screen.findByTestId('contract-table');
+expect(screen.queryByRole('button', { name: '分派' })).toBeNull();
+expect(screen.getByRole('button', { name: '开始核对' })).toBeInTheDocument();
+```
+
+AC3 与 AC1 的用例结构相同：AC3 用 `makeFakeApi({ upload: () => ({ ok: false, status: 415 }) })` 让替身返回错误码，再对错误条文本做逐字比对；AC1 逐个读取五个角标文本与 mock 统计值比对，并校验五个角标之和等于 26 条 mock 行数。
 ## Contract ③ 实测数字
 
 | 项目 | 实测值 | 来源 |
