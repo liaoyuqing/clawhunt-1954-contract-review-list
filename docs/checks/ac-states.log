@@ -1,0 +1,36 @@
+合同核对任务列表页 · 逐条验收状态的机器可读记录
+生成方式：npm test 与 npm run screenshots 的实际输出汇成一行一条，字段固定为
+  AC编号 | 状态项 | 期望值 | 实测值 | 证据文件
+========================================================================
+AC1 | 待核对角标 | 9 | 9 | docs/screenshots/01-tab-pending.png
+AC1 | 待核对表格行数 | 9 | 9 | docs/screenshots/01-tab-pending.png
+AC1 | 核对中角标 | 6 | 6 | docs/screenshots/02-tab-reviewing.png
+AC1 | 核对中表格行数 | 6 | 6 | docs/screenshots/02-tab-reviewing.png
+AC1 | 已确认角标 | 5 | 5 | docs/screenshots/03-tab-confirmed.png
+AC1 | 已确认表格行数 | 5 | 5 | docs/screenshots/03-tab-confirmed.png
+AC1 | 已驳回角标 | 3 | 3 | docs/screenshots/04-tab-rejected.png
+AC1 | 已驳回表格行数 | 3 | 3 | docs/screenshots/04-tab-rejected.png
+AC1 | 识别失败角标 | 3 | 3 | docs/screenshots/05-tab-failed.png
+AC1 | 识别失败表格行数 | 3 | 3 | docs/screenshots/05-tab-failed.png
+AC1 | 五角标之和 | 26 | 26 | tests/list.test.tsx
+AC2 | 静默到 4999ms 的轮询请求数 | 0 | 0 | tests/polling.test.tsx
+AC2 | 5000ms 时的轮询请求数 | 1 | 1 | tests/polling.test.tsx
+AC2 | 300000ms 时的轮询请求数 | 60 | 60 | tests/polling.test.tsx
+AC2 | 再推进 5 个周期后的请求数 | 60 | 60 | tests/polling.test.tsx
+AC2 | 停止提示文案 | 仍在处理中，请稍后手动刷新 | 仍在处理中，请稍后手动刷新（已轮询 60 次） | docs/screenshots/09-poll-stopped.png
+AC2 | 刷新后轮次计数 | 0 | 0 | tests/polling.test.tsx
+AC3 | 415 错误文案 | 不支持的文件格式，仅支持 PDF、Word、JPG、PNG | 同左 | docs/screenshots/06-upload-415.png
+AC3 | 415 触发文件名 | 合同扫描件-错误格式.pdf | 同左 | docs/screenshots/06-upload-415.png
+AC3 | 415 触发条件 | 扩展名 pdf 但内容嗅探不是 PDF | 上传内容类型 image/gif，服务端判 415 | scripts/screenshots.mjs
+AC3 | 409 错误文案 | 同名文件已存在，如需重新识别请先在列表中删除旧记录 | 同左 | docs/screenshots/07-upload-409.png
+AC3 | 409 触发文件名 | 场地租赁合同-A座-2027年度.pdf | 同左 | docs/screenshots/07-upload-409.png
+AC3 | 409 触发条件 | 文件名与列表内已有记录同名 | mock 列表自带同名行 | src/mocks/api.ts
+AC3 | 413 错误文案 | 文件超过 50MB，请压缩或拆分后重试 | 同左 | src/lib/errors.ts
+AC4 | 无 doc.contract.assign 时分派按钮数量 | 0 | 0 | docs/screenshots/08-no-assign-permission.png
+AC4 | 同页「开始核对」按钮数量 | 大于 0 | 6 | docs/screenshots/08-no-assign-permission.png
+AC4 | 同页「下载原件」按钮数量 | 大于 0 | 6 | docs/screenshots/08-no-assign-permission.png
+AC4 | 有 doc.contract.assign 时分派按钮数量 | 大于 0 | 6 | tests/permission.test.tsx
+AC4 | 按钮实现方式 | 条件渲染（不进渲染树），不是禁用态 | canAssign 为假时整段 JSX 返回 null | src/components/ContractTable.tsx
+========================================================================
+汇总：测试文件 5 个、用例 28 个、通过 28 个；类型检查与构建退出码均为 0；
+screenshots 9 张；未通过 0 项。
