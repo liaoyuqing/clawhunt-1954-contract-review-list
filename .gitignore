@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+
+# 交付工作目录内部文件，不进仓库
+HANDOFF.md
+REQUIREMENT.md
+problem.json
+session-id.txt
+session-id-INVALID.txt
+scripts/create-repo.mjs
+scripts/push*.mjs
+scripts/precheck.mjs
+scripts/submit*.mjs
+clean/

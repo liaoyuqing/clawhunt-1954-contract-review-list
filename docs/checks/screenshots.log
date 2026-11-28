@@ -1,0 +1,12 @@
+截图命令：node scripts/screenshots.mjs
+视口 1440x1000，deviceScaleFactor=2，locale zh-CN，时钟固定 2026-11-28T10:00:00+08:00
+
+01-tab-pending.png     待核对 Tab：角标 9 条，表格 9 行
+02-tab-reviewing.png   核对中 Tab：角标 6 条，表格 6 行
+03-tab-confirmed.png   已确认 Tab：角标 5 条，表格 5 行
+04-tab-rejected.png    已驳回 Tab：角标 3 条，表格 3 行
+05-tab-failed.png      识别失败 Tab：角标 3 条，表格 3 行
+06-upload-415.png      上传 415：错误条文案「不支持的文件格式，仅支持 PDF、Word、JPG、PNG」
+07-upload-409.png      上传 409：错误条文案「同名文件已存在，如需重新识别请先在列表中删除旧记录」
+08-no-assign-permission.png  无 doc.contract.assign 权限：操作列只有开始核对 / 领取 / 下载原件，分派按钮数量 0
+09-poll-stopped.png    轮询停止提示：仍在处理中，请稍后手动刷新（已轮询 60 次）刷新

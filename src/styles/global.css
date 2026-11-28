@@ -1,0 +1,340 @@
+/* 工作台页面样式：只覆盖本单需要的排版与状态色，组件外观沿用 TDesign 默认。 */
+
+:root {
+  --ink-1: #0f172a;
+  --ink-2: #475569;
+  --ink-3: #94a3b8;
+  --line: #e6e9ef;
+  --bg: #f5f7fa;
+  --normal: #64748b;
+  --warning: #d97706;
+  --overdue: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-1);
+  font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+}
+
+.page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 28px 48px;
+}
+
+.page__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.page__title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.page__subtitle {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.tab-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tab-label__badge {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: #eef2f7;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px;
+  margin: 12px 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.filters__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 180px;
+}
+
+.filters__field--grow {
+  flex: 1;
+  min-width: 240px;
+}
+
+.filters__field--switch {
+  min-width: auto;
+}
+
+.filters__label {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.list-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.list-meta__poll {
+  color: var(--ink-3);
+}
+
+.poll-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  color: #9a3412;
+}
+
+.table-wrap {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 8px 8px;
+}
+
+.cell-file {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.cell-file__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cell-file__size {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.cell-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cell-progress__text {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.progress-failed {
+  color: var(--overdue);
+  font-size: 12px;
+}
+
+.cell-fields {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell-fields__red {
+  color: var(--overdue);
+  font-weight: 600;
+}
+
+.cell-fields__zero {
+  color: var(--ink-3);
+}
+
+.cell-fields__sep {
+  color: var(--ink-3);
+}
+
+.cell-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.sla {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.sla--normal {
+  background: #f1f5f9;
+  color: var(--normal);
+}
+
+.sla--warning {
+  background: #fff7ed;
+  color: var(--warning);
+}
+
+.sla--overdue {
+  background: #fef2f2;
+  color: var(--overdue);
+}
+
+.muted {
+  color: var(--ink-3);
+}
+
+.list-error {
+  padding: 32px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-align: center;
+  color: var(--overdue);
+}
+
+.pager {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.dropzone {
+  padding: 28px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  text-align: center;
+  background: #fafbfc;
+}
+
+.dropzone--active {
+  border-color: #0052d9;
+  background: #f0f6ff;
+}
+
+.dropzone__title {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+
+.dropzone__hint {
+  margin: 0 0 12px;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.upload-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.upload-item {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.upload-item__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.upload-item__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upload-item__size {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.upload-item__ok {
+  margin: 0;
+  color: #15803d;
+  font-size: 12px;
+}
+
+.upload-item__error {
+  margin: 0;
+  color: var(--overdue);
+  font-size: 12px;
+}
+
+.upload-item__muted {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.dialog-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dialog-foot__hint {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.assign-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.entry-list {
+  list-style: none;
+  padding: 0;
+}
+
+.stub-panel {
+  padding: 32px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink-2);
+}

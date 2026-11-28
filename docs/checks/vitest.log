@@ -1,0 +1,36 @@
+
+ RUN  v2.1.9 E:/AI接单/Clawhunt-4/delivery/work/1954
+
+ ✓ tests/sla.test.ts (9 tests) 7ms
+stderr | tests/permission.test.tsx > AC4 分派权限 > 无 doc.contract.assign 时「分派」按钮不渲染，其余行操作仍在
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/list.test.tsx > AC1 五个 Tab 的角标 > 五个角标逐个等于 mock 数据统计值
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/upload.test.tsx > AC3 上传错误文案 > 服务端 415 时显示「不支持的文件格式，仅支持 PDF、Word、JPG、PNG」
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/polling.test.tsx > AC2 轮询上限与刷新提示 > 第 1 次在 5000ms 触发，4999ms 时还没有请求
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/permission.test.tsx (3 tests) 899ms
+   ✓ AC4 分派权限 > 无 doc.contract.assign 时「分派」按钮不渲染，其余行操作仍在 533ms
+ ✓ tests/list.test.tsx (4 tests) 1079ms
+   ✓ AC1 五个 Tab 的角标 > 五个角标逐个等于 mock 数据统计值 560ms
+   ✓ AC1 五个 Tab 的角标 > 切到「已确认」后表格只显示已确认的行 409ms
+ ✓ tests/polling.test.tsx (6 tests) 1207ms
+   ✓ AC2 轮询上限与刷新提示 > 第 1 次在 5000ms 触发，4999ms 时还没有请求 517ms
+ ✓ tests/upload.test.tsx (6 tests) 1708ms
+   ✓ AC3 上传错误文案 > 服务端 415 时显示「不支持的文件格式，仅支持 PDF、Word、JPG、PNG」 676ms
+
+ Test Files  5 passed (5)
+      Tests  28 passed (28)
+   Start at  12:50:46
+   Duration  25.75s (transform 7.82s, setup 1.63s, collect 77.66s, tests 4.90s, environment 4.56s, prepare 666ms)
+
+EXIT=0
